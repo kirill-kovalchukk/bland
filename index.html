@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suntera HB-703B</title>
+
+<style>
+:root {
+  --accent:#ff6a00;
+  --dark:#0b0b0b;
+  --glass:rgba(255,255,255,0.08);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:#f4f4f4;
+  color:#111;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  position:relative;
+  height:100vh;
+  background:#0b0b0b;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.hero-overlay {
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:flex;
+  align-items:center;   
+  justify-content:center;
+  padding:20px;
+}
+
+
+.hero-box {
+  background:var(--glass);
+  backdrop-filter:blur(12px);
+  border-radius:24px;
+  padding:50px;
+  max-width:900px;
+  color:#fff;
+  animation:fadeUp 1.2s ease forwards;
+  display: flex;              /* додаємо flex */
+  flex-direction: column;     /* вертикально */
+  align-items: center;        /* горизонтальне центрування всередині */
+  justify-content: center;    /* вертикальне центрування всередині box (якщо хочеш) */
+  text-align: center;         /* для тексту */
+}
+
+.hero h1 {
+  font-size:clamp(32px,5vw,56px);
+  margin-bottom:20px;
+}
+
+.hero p {
+  font-size:20px;
+  color:#ddd;
+}
+
+.btn {
+  display:inline-block;
+  margin-top:35px;
+  padding:16px 42px;
+  border-radius:50px;
+  background:var(--accent);
+  color:#fff;
+  text-decoration:none;
+  font-size:18px;
+  transition:0.35s; 
+  margin-top: 30px;
+}
+
+.btn:hover {
+  transform:translateY(-4px);
+  box-shadow:0 20px 50px rgba(255,106,0,0.45);
+}
+
+/* ---------- VIDEO OPTION ---------- */
+.hero video {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0.15;
+  z-index:1;
+}
+
+/* ---------- SECTIONS ---------- */
+.section {
+  max-width:1200px;
+  margin:110px auto;
+  padding:0 20px;
+}
+
+.section h2 {
+  text-align:center;
+  font-size:36px;
+  margin-bottom:50px;
+}
+
+/* ---------- CARDS ---------- */
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:28px;
+}
+
+.card {
+  background:#fff;
+  border-radius:22px;
+  padding:32px;
+  box-shadow:0 25px 50px rgba(0,0,0,0.06);
+  transition:0.4s;
+  opacity:0;
+  transform:translateY(40px);
+}
+
+.card.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+.card:hover {
+  transform:translateY(-10px);
+}
+
+.card h3 {
+  color:var(--accent);
+  margin-bottom:10px;
+}
+
+/* ---------- DARK SECTION ---------- */
+.dark {
+  background:#0e0e0e;
+  color:#fff;
+  padding:90px 0;
+}
+
+.dark .card {
+  background:#1a1a1a;
+}
+
+/* ---------- GALLERY ---------- */
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+
+.gallery img {
+  width:100%;
+  border-radius:20px;
+  transition: transform 0.4s, box-shadow 0.4s;
+  cursor:pointer;
+  opacity:0;
+  transform:translateY(40px);
+}
+
+.gallery img.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+.gallery img:hover {
+  transform:scale(1.05);
+  box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* ---------- ORDER ---------- */
+.order {
+  background:linear-gradient(135deg,#fff,#f1f1f1);
+  padding:90px 0;
+}
+
+form {
+  max-width:500px;
+  margin:auto;
+  display:grid;
+  gap:16px;
+}
+
+input {
+  padding:16px;
+  border-radius:12px;
+  border:1px solid #ccc;
+  font-size:16px;
+}
+
+button {
+  padding:16px;
+  border-radius:50px;
+  border:none;
+  background:var(--accent);
+  color:#fff;
+  font-size:18px;
+  cursor:pointer;
+  transition:0.35s;
+}
+
+button:hover {
+  box-shadow:0 20px 50px rgba(255,106,0,0.45);
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  background:#0b0b0b;
+  color:#777;
+  text-align:center;
+  padding:30px;
+  font-size:14px;
+}
+
+/* ---------- ANIMATION ---------- */
+@keyframes fadeUp {
+  from {opacity:0; transform:translateY(40px);}
+  to {opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <video src="video/document_5388600616786366377.mp4" autoplay muted loop playsinline></video>
+
+  <div class="hero-overlay">
+    <div class="hero-box">
+      <h1>Suntera HB-703B — твій кухонний супергерой</h1>
+      <p>4 в 1: подрібнює, збиває, змішує і замішує тісто — швидко, тихо та ефективно</p>
+      <a href="#order" class="btn">Замовити зараз</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+  <h2>Переваги</h2>
+  <div class="grid">
+    <div class="card"><h3>1000 Вт</h3>Потужність для будь-яких продуктів</div>
+    <div class="card"><h3>4 в 1</h3>Блендер, вінчик, подрібнювач, тісто</div>
+    <div class="card"><h3>Turbo</h3>Максимальна швидкість</div>
+    <div class="card"><h3>Steel</h3>Нержавіюча сталь</div>
+    <div class="card"><h3>LED</h3>Контроль процесу</div>
+    <div class="card"><h3>Compact</h3>Легкий і компактний</div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section">
+  <h2>Галерея блендера</h2>
+  <div class="gallery">
+    <img src="img/photo_5388600617246331390_y.jpg" alt="Suntera HB-703B 1">
+    <img src="img/photo_5388600617246331391_y.jpg" alt="Suntera HB-703B 2">
+    <img src="img/photo_5388600617246331392_y.jpg" alt="Suntera HB-703B 3">
+    <img src="img/photo_5388600617246331393_y.jpg" alt="Suntera HB-703B 4">
+    <img src="img/photo_5388600617246331394_y.jpg" alt="Suntera HB-703B 5">
+    <img src="img/photo_5388600617246331395_y.jpg" alt="Suntera HB-703B 6">
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="dark">
+  <div class="section">
+    <h2>Чому обирають нас</h2>
+    <div class="grid">
+      <div class="card">Швидка доставка по Україні</div>
+      <div class="card">Підтримка через Telegram</div>
+      <div class="card">Гарантія 6 місяців</div>
+      <div class="card">Один прилад — максимум користі</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <h2>FAQ</h2>
+  <div class="grid">
+    <div class="card"><h3>Потужність</h3>1000 Вт + Turbo</div>
+    <div class="card"><h3>Комплектація</h3>600 мл, вінчик, подрібнювач, тісто</div>
+    <div class="card"><h3>Миття</h3>Корпус — не можна</div>
+    <div class="card"><h3>Гарантія</h3>6 місяців</div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order" class="order">
+  <div class="section">
+    <h2>Оформити замовлення</h2>
+    <form>
+      <input placeholder="ПІБ" required>
+      <input placeholder="Місто / Відділення" required>
+      <input placeholder="Телефон" required>
+      <button>Замовити (наложений платіж)</button>
+    </form>
+    <p style="text-align:center;margin-top:20px;">
+      Telegram: <strong>@Nik24070</strong>
+    </p>
+  </div>
+</section>
+
+<footer>
+  © Suntera HB-703B
+</footer>
+
+<script>
+const cards = document.querySelectorAll('.card');
+const galleryImages = document.querySelectorAll('.gallery img');
+
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{threshold:0.2});
+
+cards.forEach(card=>observer.observe(card));
+galleryImages.forEach(img=>observer.observe(img));
+</script>
+
+</body>
+</html>
